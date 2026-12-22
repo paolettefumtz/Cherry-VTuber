@@ -1,0 +1,11 @@
+Cherry-fit*.json
+Cherry-results*.json
+Cherry-poses*.png
+*.webm
+*.log
+.env*
+*.pem
+*.key
+__pycache__/
+.DS_Store
+Thumbs.db

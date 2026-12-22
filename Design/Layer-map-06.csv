@@ -1,0 +1,169 @@
+﻿Layer,DepthBand,Parent,Motion_or_attachment,Artwork_check,Status
+HairBack,5,Head,Head turn,Paint full dome behind face,Planned
+ScalpFill,5,Head,Head turn,Paint full dome behind face,Planned
+NapeBlueInner_L,8,Head,Nape swing and lift,Complete hidden roots and alternating tips,Planned
+NapeBlueOuter_L,8,Head,Nape swing and lift,Complete hidden roots and alternating tips,Planned
+NapeRedInner_L,8,Head,Nape swing and lift,Complete hidden roots and alternating tips,Planned
+NapeRedOuter_L,8,Head,Nape swing and lift,Complete hidden roots and alternating tips,Planned
+NapeBlueInner_R,8,Head,Nape swing and lift,Complete hidden roots and alternating tips,Planned
+NapeBlueOuter_R,8,Head,Nape swing and lift,Complete hidden roots and alternating tips,Planned
+NapeRedInner_R,8,Head,Nape swing and lift,Complete hidden roots and alternating tips,Planned
+NapeRedOuter_R,8,Head,Nape swing and lift,Complete hidden roots and alternating tips,Planned
+Boot_L,12,Hips,Low body shift,Extend under hem and cuffs,Planned
+Sock_L,12,Hips,Low body shift,Extend under hem and cuffs,Planned
+Leg_L,12,Hips,Low body shift,Extend under hem and cuffs,Planned
+Boot_R,12,Hips,Low body shift,Extend under hem and cuffs,Planned
+Sock_R,12,Hips,Low body shift,Extend under hem and cuffs,Planned
+Leg_R,12,Hips,Low body shift,Extend under hem and cuffs,Planned
+RearHem,15,Hips,Very small sway,Continuous fill behind pleats,Planned
+SkirtBase,15,Hips,Very small sway,Continuous fill behind pleats,Planned
+FrontPleats,15,Hips,Very small sway,Continuous fill behind pleats,Planned
+SkirtWing_L,17,Hips,Hem drag,Continue across side seam,Planned
+SkirtWing_R,17,Hips,Hem drag,Continue across side seam,Planned
+Hand_L,20,Body,Shoulder and sleeve settle,Fill behind cuff and shoulder,Planned
+SleevePuff_L,20,Body,Shoulder and sleeve settle,Fill behind cuff and shoulder,Planned
+SleeveFold_L,20,Body,Shoulder and sleeve settle,Fill behind cuff and shoulder,Planned
+WristCuff_L,20,Body,Shoulder and sleeve settle,Fill behind cuff and shoulder,Planned
+Button_L,20,Body,Shoulder and sleeve settle,Fill behind cuff and shoulder,Planned
+Hand_R,20,Body,Shoulder and sleeve settle,Fill behind cuff and shoulder,Planned
+SleevePuff_R,20,Body,Shoulder and sleeve settle,Fill behind cuff and shoulder,Planned
+SleeveFold_R,20,Body,Shoulder and sleeve settle,Fill behind cuff and shoulder,Planned
+WristCuff_R,20,Body,Shoulder and sleeve settle,Fill behind cuff and shoulder,Planned
+Button_R,20,Body,Shoulder and sleeve settle,Fill behind cuff and shoulder,Planned
+Shirt,22,Body,Breath and shoulders,Paint under collar and jaw,Planned
+Vest,22,Body,Breath and shoulders,Paint under collar and jaw,Planned
+Neck,22,Body,Breath and shoulders,Paint under collar and jaw,Planned
+NeckShadow,22,Body,Breath and shoulders,Paint under collar and jaw,Planned
+Lapel_L,24,Body,Torso follow,No gaps at diagonal tilt,Planned
+Pocket_L,24,Body,Torso follow,No gaps at diagonal tilt,Planned
+Collar_L,24,Body,Torso follow,No gaps at diagonal tilt,Planned
+Lapel_R,24,Body,Torso follow,No gaps at diagonal tilt,Planned
+Pocket_R,24,Body,Torso follow,No gaps at diagonal tilt,Planned
+Collar_R,24,Body,Torso follow,No gaps at diagonal tilt,Planned
+ChainAnchor,25,Body,Pin both ends,Clear pocket edge,Planned
+ChainSpan,25,Body,Pin both ends,Clear pocket edge,Planned
+ChainLinkEnd,25,Body,Pin both ends,Clear pocket edge,Planned
+RibbonTail_L,26,Collar,Swing from knot,Full hidden top,Planned
+RibbonTail_R,26,Collar,Swing from knot,Full hidden top,Planned
+Knot,27,Collar,Pin stone and drift glint,Keep metal separate,Planned
+SilverSetting,27,Collar,Pin stone and drift glint,Keep metal separate,Planned
+Amethyst,27,Collar,Pin stone and drift glint,Keep metal separate,Planned
+GemGlint,27,Collar,Pin stone and drift glint,Keep metal separate,Planned
+EarBase_L,30,Head,Ear pitch and hoop rotation,Rebuild behind hair and hoop,Planned
+EarInner_L,30,Head,Ear pitch and hoop rotation,Rebuild behind hair and hoop,Planned
+EarTip_L,30,Head,Ear pitch and hoop rotation,Rebuild behind hair and hoop,Planned
+HoopBack_L,30,Head,Ear pitch and hoop rotation,Rebuild behind hair and hoop,Planned
+HoopFront_L,30,Head,Ear pitch and hoop rotation,Rebuild behind hair and hoop,Planned
+CuffTop_L,30,Head,Ear pitch and hoop rotation,Rebuild behind hair and hoop,Planned
+EarBase_R,30,Head,Ear pitch and hoop rotation,Rebuild behind hair and hoop,Planned
+EarInner_R,30,Head,Ear pitch and hoop rotation,Rebuild behind hair and hoop,Planned
+EarTip_R,30,Head,Ear pitch and hoop rotation,Rebuild behind hair and hoop,Planned
+HoopBack_R,30,Head,Ear pitch and hoop rotation,Rebuild behind hair and hoop,Planned
+HoopFront_R,30,Head,Ear pitch and hoop rotation,Rebuild behind hair and hoop,Planned
+CuffTop_R,30,Head,Ear pitch and hoop rotation,Rebuild behind hair and hoop,Planned
+CuffSecond_R,31,Ear_R,Fixed to ear,Viewer left only,Planned
+FaceBase,33,Head,XY turn and smile,Paint blank face through hairline,Planned
+JawShade,33,Head,XY turn and smile,Paint blank face through hairline,Planned
+Cheek_L,35,Face,Cheek lift and brow form,Clear under bangs,Planned
+Blush_L,35,Face,Cheek lift and brow form,Clear under bangs,Planned
+Brow_L,35,Face,Cheek lift and brow form,Clear under bangs,Planned
+Cheek_R,35,Face,Cheek lift and brow form,Clear under bangs,Planned
+Blush_R,35,Face,Cheek lift and brow form,Clear under bangs,Planned
+Brow_R,35,Face,Cheek lift and brow form,Clear under bangs,Planned
+MouthCavity,38,Face,Open and form,Clip interior to aperture,Planned
+Tongue,38,Face,Open and form,Clip interior to aperture,Planned
+UpperTeeth,38,Face,Open and form,Clip interior to aperture,Planned
+Fang_L,39,UpperTeeth,Upper lip follow,Hide fully at closure,Planned
+Fang_R,39,UpperTeeth,Upper lip follow,Hide fully at closure,Planned
+LipTop,40,Face,Speech and smile,Join corners through vowels,Planned
+LipBottom,40,Face,Speech and smile,Join corners through vowels,Planned
+ChinTint,40,Face,Speech and smile,Join corners through vowels,Planned
+MouthCorner_L,41,Face,Asymmetric smile,Match lip endpoints,Planned
+MouthCorner_R,41,Face,Asymmetric smile,Match lip endpoints,Planned
+Sclera_L,43,Eye_L,Lid aperture,Extend behind lids,Planned
+ScleraShade_L,43,Eye_L,Lid aperture,Extend behind lids,Planned
+Sclera_R,43,Eye_R,Lid aperture,Extend behind lids,Planned
+ScleraShade_R,43,Eye_R,Lid aperture,Extend behind lids,Planned
+IrisDisk_L,45,Gaze_L,Gaze and pupil size,Complete iris circle and clip to aperture,Planned
+IrisRim_L,45,Gaze_L,Gaze and pupil size,Complete iris circle and clip to aperture,Planned
+IrisUpperShade_L,45,Gaze_L,Gaze and pupil size,Complete iris circle and clip to aperture,Planned
+IrisLowerGlow_L,45,Gaze_L,Gaze and pupil size,Complete iris circle and clip to aperture,Planned
+FacetVeil_L,45,Gaze_L,Gaze and pupil size,Complete iris circle and clip to aperture,Planned
+Pupil_L,45,Gaze_L,Gaze and pupil size,Complete iris circle and clip to aperture,Planned
+IrisDisk_R,45,Gaze_R,Gaze and pupil size,Complete iris circle and clip to aperture,Planned
+IrisRim_R,45,Gaze_R,Gaze and pupil size,Complete iris circle and clip to aperture,Planned
+IrisUpperShade_R,45,Gaze_R,Gaze and pupil size,Complete iris circle and clip to aperture,Planned
+IrisLowerGlow_R,45,Gaze_R,Gaze and pupil size,Complete iris circle and clip to aperture,Planned
+FacetVeil_R,45,Gaze_R,Gaze and pupil size,Complete iris circle and clip to aperture,Planned
+Pupil_R,45,Gaze_R,Gaze and pupil size,Complete iris circle and clip to aperture,Planned
+StarWhite_L,47,Gaze_L,Damped catchlight movement,Clip to visible iris,Planned
+GlintLilac_L,47,Gaze_L,Damped catchlight movement,Clip to visible iris,Planned
+GlintViolet_L,47,Gaze_L,Damped catchlight movement,Clip to visible iris,Planned
+StarWhite_R,47,Gaze_R,Damped catchlight movement,Clip to visible iris,Planned
+GlintLilac_R,47,Gaze_R,Damped catchlight movement,Clip to visible iris,Planned
+GlintViolet_R,47,Gaze_R,Damped catchlight movement,Clip to visible iris,Planned
+LidUpper_L,49,Eye_L,Blink and cheek arch,Gradient stays registered on lash,Planned
+LidLower_L,49,Eye_L,Blink and cheek arch,Gradient stays registered on lash,Planned
+LidCrease_L,49,Eye_L,Blink and cheek arch,Gradient stays registered on lash,Planned
+LashUpper_L,49,Eye_L,Blink and cheek arch,Gradient stays registered on lash,Planned
+LashWing_L,49,Eye_L,Blink and cheek arch,Gradient stays registered on lash,Planned
+LashGradient_L,49,Eye_L,Blink and cheek arch,Gradient stays registered on lash,Planned
+LashLower_L,49,Eye_L,Blink and cheek arch,Gradient stays registered on lash,Planned
+LashClosed_L,49,Eye_L,Blink and cheek arch,Gradient stays registered on lash,Planned
+LidUpper_R,49,Eye_R,Blink and cheek arch,Gradient stays registered on lash,Planned
+LidLower_R,49,Eye_R,Blink and cheek arch,Gradient stays registered on lash,Planned
+LidCrease_R,49,Eye_R,Blink and cheek arch,Gradient stays registered on lash,Planned
+LashUpper_R,49,Eye_R,Blink and cheek arch,Gradient stays registered on lash,Planned
+LashWing_R,49,Eye_R,Blink and cheek arch,Gradient stays registered on lash,Planned
+LashGradient_R,49,Eye_R,Blink and cheek arch,Gradient stays registered on lash,Planned
+LashLower_R,49,Eye_R,Blink and cheek arch,Gradient stays registered on lash,Planned
+LashClosed_R,49,Eye_R,Blink and cheek arch,Gradient stays registered on lash,Planned
+Temple_L,51,Head,Rigid eyewear perspective,Transparent glass with clean face beneath,Planned
+Lens_L,51,Head,Rigid eyewear perspective,Transparent glass with clean face beneath,Planned
+Rim_L,51,Head,Rigid eyewear perspective,Transparent glass with clean face beneath,Planned
+Hinge_L,51,Head,Rigid eyewear perspective,Transparent glass with clean face beneath,Planned
+LensGlare_L,51,Head,Rigid eyewear perspective,Transparent glass with clean face beneath,Planned
+Temple_R,51,Head,Rigid eyewear perspective,Transparent glass with clean face beneath,Planned
+Lens_R,51,Head,Rigid eyewear perspective,Transparent glass with clean face beneath,Planned
+Rim_R,51,Head,Rigid eyewear perspective,Transparent glass with clean face beneath,Planned
+Hinge_R,51,Head,Rigid eyewear perspective,Transparent glass with clean face beneath,Planned
+LensGlare_R,51,Head,Rigid eyewear perspective,Transparent glass with clean face beneath,Planned
+Bridge,52,Head,Join lenses,Cover both inner mounts,Planned
+Crown,55,Head,Root to tip flex,Paint continuous roots,Planned
+CrownShine,55,Head,Root to tip flex,Paint continuous roots,Planned
+CenterBang,55,Head,Root to tip flex,Paint continuous roots,Planned
+CenterBangShine,55,Head,Root to tip flex,Paint continuous roots,Planned
+FringeInner_L,57,Head,Stagger tips,Separate overlapping locks and refill occlusions,Planned
+FringeOuter_L,57,Head,Stagger tips,Separate overlapping locks and refill occlusions,Planned
+FringeShine_L,57,Head,Stagger tips,Separate overlapping locks and refill occlusions,Planned
+TempleFlip_L,57,Head,Stagger tips,Separate overlapping locks and refill occlusions,Planned
+CheekLock_L,57,Head,Stagger tips,Separate overlapping locks and refill occlusions,Planned
+CheekTip_L,57,Head,Stagger tips,Separate overlapping locks and refill occlusions,Planned
+SideFlipUpper_L,57,Head,Stagger tips,Separate overlapping locks and refill occlusions,Planned
+SideFlipLower_L,57,Head,Stagger tips,Separate overlapping locks and refill occlusions,Planned
+FringeInner_R,57,Head,Stagger tips,Separate overlapping locks and refill occlusions,Planned
+FringeOuter_R,57,Head,Stagger tips,Separate overlapping locks and refill occlusions,Planned
+FringeShine_R,57,Head,Stagger tips,Separate overlapping locks and refill occlusions,Planned
+TempleFlip_R,57,Head,Stagger tips,Separate overlapping locks and refill occlusions,Planned
+CheekLock_R,57,Head,Stagger tips,Separate overlapping locks and refill occlusions,Planned
+CheekTip_R,57,Head,Stagger tips,Separate overlapping locks and refill occlusions,Planned
+SideFlipUpper_R,57,Head,Stagger tips,Separate overlapping locks and refill occlusions,Planned
+SideFlipLower_R,57,Head,Stagger tips,Separate overlapping locks and refill occlusions,Planned
+CobaltSweep_R,58,FringeOuter_R,Follow red lock with slight offset,Viewer left only,Planned
+CobaltShine_R,58,FringeOuter_R,Follow red lock with slight offset,Viewer left only,Planned
+TearPool_L,48,Eye_L,Sadness overlay,Clip to lower waterline and fade at blink,Planned
+TearTrail_L,50,Cheek_L,Optional tear toggle,Below frame and hidden at rest,Planned
+BlushHatch_L,36,Cheek_L,Embarrassed intensity,Keep clear of lip corners,Planned
+BrowCrease_L,37,Face,Angry tension,Fade at neutral,Planned
+SparkExtra_L,47,Gaze_L,Excitement glint,Constrain to visible iris,Planned
+LashHappyArc_L,49,Eye_L,Cheek raised closure,Crossfade with relaxed lash,Planned
+TearPool_R,48,Eye_R,Sadness overlay,Clip to lower waterline and fade at blink,Planned
+TearTrail_R,50,Cheek_R,Optional tear toggle,Below frame and hidden at rest,Planned
+BlushHatch_R,36,Cheek_R,Embarrassed intensity,Keep clear of lip corners,Planned
+BrowCrease_R,37,Face,Angry tension,Fade at neutral,Planned
+SparkExtra_R,47,Gaze_R,Excitement glint,Constrain to visible iris,Planned
+LashHappyArc_R,49,Eye_R,Cheek raised closure,Crossfade with relaxed lash,Planned
+LowerTeeth,38,MouthCavity,Clench and EE,Hide behind lips on closure,Planned
+TongueTip,39,Tongue,L contact if supported,Clip inside cavity,Planned
+LipPress,41,Face,Sealed lip crease,Fade when speaking,Planned
+NoseBlush,36,Face,Embarrassed bridge warmth,Behind glasses,Planned

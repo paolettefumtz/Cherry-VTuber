@@ -1,0 +1,149 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Cherry • Motion study 04</title>
+<style>*{box-sizing:border-box}body{margin:0;color:#332046;font:15px system-ui;background:#faf8ff;display:grid;grid-template-columns:1fr 335px;height:100dvh}main{background:radial-gradient(ellipse at 50% 36%,#fff8ff,#e5ddfa 70%,#c8b8ef);position:relative;min-height:0;overflow:hidden}canvas{width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}aside{padding:26px;overflow:auto}h1{font-size:32px;letter-spacing:-1px;margin:4px 0}h3,small{font-size:11px;text-transform:uppercase;letter-spacing:1.6px;margin:23px 0 9px;color:#77519d;font-weight:750}p{line-height:1.5;color:#67577b;font-size:14px}button,select{border:1px solid #ded3eb;background:white;color:inherit;border-radius:11px;padding:10px 13px;font:bold 13px system-ui;cursor:pointer}button:hover,button.active{background:#542694;color:white}section{display:flex;gap:6px;flex-wrap:wrap}input{accent-color:#8a43d2;vertical-align:middle}input[type=range]{width:100%}label{display:block;margin:13px 0 5px;font-weight:600;font-size:13px}select{width:100%}output{float:right;color:#814aba}#note{position:absolute;bottom:12px;left:12px;background:#ffffffdc;padding:7px 12px;border-radius:20px;font-size:12px;pointer-events:none}@media(max-width:720px){body{grid-template-columns:1fr;grid-template-rows:58dvh 42dvh}aside{padding:16px}}details{margin:12px 0;background:#f0eaf9;padding:12px;border-radius:10px}summary{cursor:pointer;font-weight:700;font-size:13px}progress{width:100%;accent-color:#843ffd}.stage{display:block;background:transparent}.stage aside,.stage #note{display:none}.stage main{height:100dvh;background:transparent!important}.stage canvas{cursor:none}aside{scrollbar-width:thin}main{min-width:0}button{padding:9px 12px}</style><body>
+<main><canvas></canvas><span id=note>Loading artwork…</span></main><aside><small>Phase 02 &nbsp; / &nbsp; Study 08</small><h1>Cherry</h1><p>Drag across the portrait. Release to watch her settle. Try a quick change of direction.</p>
+<section><button id=zoom>Face close-up</button><button id=reset>Reset</button></section>
+<section><button id=demo>Play rehearsal</button><button id=stage>Stream view</button></section>
+<section style="margin-top:6px"><button id=record>Record 12s</button><a hidden id=download>Save clip</a></section><p id=clipstatus style="margin:5px 0"></p>
+<label><input id=auto type=checkbox checked> Natural blinks</label><label><input id=talk type=checkbox> Speech exercise</label>
+<details><summary>Independent controls</summary><label><input type=checkbox id=separate> Hold head pose while aiming gaze</label>
+<label>Head left / right<input id=yaw type=range min=-100 max=100 value=0></label><label>Head up / down<input id=pitch type=range min=-100 max=100 value=0></label><label>Head tilt<input id=tilt type=range min=-100 max=100 value=0></label><label><input type=checkbox id=manual> Adjust eyelids independently</label><label>Viewer left eyelid<input id=right type=range min=0 max=100 value=100></label><label>Viewer right eyelid<input id=left type=range min=0 max=100 value=100></label><label><input type=checkbox id=jawControl> Adjust mouth independently</label><label>Jaw opening<input id=jaw type=range min=0 max=100 value=0></label><label>Frown / smile<input id=form type=range min=-100 max=100 value=100></label><label>Mouth rounding<input id=round type=range min=0 max=100 value=0></label></details>
+<details><summary>Optional voice input</summary><p id=status>Local volume opens the jaw. No audio is recorded.</p><button id=mic>Enable microphone</button><progress id=level max=1 value=0></progress><label>Sensitivity<input type=range id=gain min=3 max=60 value=16></label></details>
+<p>Press S to hide controls, Esc to return. Keys 1–7 select expressions.</p><h3>Performance</h3><section id=emotes></section><label><input id=lock type=checkbox> Eyes only</label><h3>Eyes</h3><section id=eyes></section><h3>Mouth</h3><section id=lips></section>
+<h3>Movement test</h3><label>Bounce <output id=amt>85%</output></label><input id=b type=range value=85 min=0 max=100>
+<label>Arm position</label><input type=range id=arms min=0 max=100 value=0>
+<section><button id=tap>Test bounce</button><button id=bg>Backdrop</button></section>
+<h3>Artwork</h3><select id=part><option value="">All 94 layers</option></select>
+<p>Choose a piece to inspect it alone. This preview runs locally and uses no camera.</p></aside>
+<script>
+const $=x=>document.getElementById(x),cv=document.querySelector('canvas'),c=cv.getContext('2d'),A=DATAHERE;
+MOTIONHERE
+
+let eye='Open',mouth='Smirk',z=false,x=0,y=0,drag=false,base=0,ready=false;
+function buttons(id,list,value){$(id).replaceChildren();for(let a of list){let e=document.createElement('button');e.textContent=a;e.className=value==a?'active':'';e.onclick=()=>{if(id=='emotes'){mood=a;eye=a=='Excited'?'Joy':a=='Calm'?'Blink':'Open';mouth=a=='Surprised'?'O':a=='Bright'?'Smirk':a=='Excited'||a=='Happy'?'Smile':'Rest';setup();return}if(id=='eyes')eye=a;else mouth=a;buttons(id,list,a)};$(id).append(e)}}
+let mood='Bright';function setup(){buttons('emotes',['Bright','Calm','Excited','Surprised','Sad','Angry','Happy'],mood);buttons('eyes',['Open','Blink','Joy','Wink'],eye);buttons('lips',['Smirk','Smile','Rest','O'],mouth)}setup();
+$('zoom').onclick=()=>{z=!z;$('zoom').textContent=z?'Full body':'Face close-up'};
+$('reset').onclick=()=>{$('lock').checked=false;mood='Bright';eye='Open';mouth='Smirk';z=false;$('zoom').textContent='Face close-up';$('arms').value=0;$('b').value=85;$('amt').textContent='85%';$('part').value='';x=y=0;for(let t of springs)t.p=t.v=0;setup()};
+$('b').oninput=()=>$('amt').textContent=$('b').value+'%';
+$('bg').onclick=()=>cv.parentElement.style.background=['','#2b203f','#fff','#76bcb1'][++base%4];
+function aim(e){let r=cv.getBoundingClientRect();x=Math.max(-1,Math.min(1,2*(e.clientX-r.left)/r.width-1));y=Math.max(-1,Math.min(1,2*(e.clientY-r.top)/r.height-1))}
+cv.onpointerdown=e=>{drag=true;cv.setPointerCapture(e.pointerId);aim(e)};cv.onpointermove=e=>{if(drag)aim(e)};cv.onlostpointercapture=cv.onpointerup=()=>{drag=false;x=y=0};
+let displayEye,displayMood,displayMouth;let articulation;let springs=Array.from({length:14},()=>({p:0,v:0})),[head,nod,hair,ear,glow,bob,gx,gy,star,fringe,sweep,tip,blue,cheek]=springs;
+$('tap').onclick=()=>{bob.v=-370;ear.v=8;hair.v=-6;glow.v=4};
+const stage=document.body.classList.contains('stage');
+let demoStart=null,turnX=0,turnY=0,roll=0,nowVoice=null,audioStream=null,meter=null,buffer=null,volume=0;
+function choose(idx){$('emotes').children[idx].click()}
+function controlCheck(){for(let i of ['left','right'])$(i).disabled=!$('manual').checked;for(let i of ['jaw','form','round'])$(i).disabled=!$('jawControl').checked}
+controlCheck();$('jawControl').onchange=$('manual').onchange=controlCheck;
+$('demo').onclick=()=>{demoStart=demoStart==null?performance.now():null;$('demo').textContent=demoStart==null?'Play rehearsal':'Stop rehearsal';if(demoStart==null){x=y=0;choose(0)}else{$('manual').checked=$('jawControl').checked=false;controlCheck();$('part').value='';$('lock').checked=false}}
+function scene(time){
+let live=demoStart!=null,seconds=live?((time-demoStart)/1000)%32:0;
+if(live){let idx=[0,6,3,2,4,5,1,0][Math.floor(seconds/4)];if(idx!=null&&$('emotes').children[idx]?.textContent!==mood)choose(idx);x=Math.sin(seconds*1.57)*.98;y=Math.sin(seconds*2.35)*.9;
+if(seconds<4){x=y=0}
+if(seconds>=28){x=seconds<29?-1:seconds<30?1:seconds<31?-1:0;y=x*.55}}
+turnX=$('lock').checked?0:$('separate').checked?+$('yaw').value/100:x;
+turnY=$('lock').checked?0:$('separate').checked?+$('pitch').value/100:y;
+roll=+$('tilt').value*.002;
+let p={eye,mouth,mood,autoBlink:$('auto').checked||live,speech:$('talk').checked||(live&&seconds>=4&&seconds<7)};
+if(meter){meter.getFloatTimeDomainData(buffer);let v=Math.sqrt(buffer.reduce((a,b)=>a+b*b,0)/buffer.length);volume+=((Math.min(1,Math.max(0,(v-.009)*+$('gain').value)))-volume)*.56;p.jaw=volume;p.speech=false;p.round=mouth=='O'?1:0;$('level').value=volume}
+if($('manual').checked){p.openR=+$('right').value/100;p.openL=+$('left').value/100;p.autoBlink=false}if($('jawControl').checked){p.jaw=+$('jaw').value/100;p.form=+$('form').value/100;p.round=+$('round').value/100}
+if(live&&seconds<4){
+  p.autoBlink=false;
+  p.openR=p.openL=.5+.5*Math.cos(Math.PI*Math.min(1,Math.max(0,(1.75-Math.abs(seconds-2))/1.45)));
+}
+displayEye=p.eye;displayMood=p.mood;displayMouth=p.mouth;articulation=Motion.frame(time,p);
+}
+function stopMic(){meter=null;audioStream?.getTracks().forEach(t=>t.stop());audioStream=null;nowVoice?.close();nowVoice=null;volume=0;$('status').textContent='Local volume opens the jaw. No audio is recorded.';$('mic').textContent='Enable microphone';$('level').value=0}
+$('mic').onclick=async()=>{if(audioStream){stopMic();return}
+try{$('mic').disabled=true;audioStream=await navigator.mediaDevices.getUserMedia({audio:true,video:false});nowVoice=new AudioContext;await nowVoice.resume();meter=nowVoice.createAnalyser();meter.fftSize=1024;buffer=new Float32Array(1024);nowVoice.createMediaStreamSource(audioStream).connect(meter);$('mic').textContent='Stop microphone';$('status').textContent='Local volume drives the jaw.'}
+catch(e){stopMic();$('status').textContent='Microphone unavailable. '+e.message}finally{$('mic').disabled=false}}
+window.addEventListener('pagehide',stopMic);
+function toggleStage(){document.body.classList.toggle('stage');$('part').value=''}
+$('stage').onclick=toggleStage;
+addEventListener('keydown',e=>{if(e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key.toLowerCase();if(k=='escape'){document.body.classList.remove('stage');return}if(k=='s')toggleStage();if(k=='z')$('zoom').click();if(k=='m')$('mic').click();if(k=='t')$('talk').click();if(k=='b')$('tap').click();if(k=='w')$('eyes').children[eye=='Wink'?0:3].click();if('1234567'.includes(k)){demoStart=null;$('demo').textContent='Play rehearsal';choose(+k-1)}});
+$('reset').addEventListener('click',()=>{stopMic();demoStart=null;$('demo').textContent='Play rehearsal';$('jawControl').checked=$('manual').checked=$('talk').checked=$('separate').checked=false;$('auto').checked=true;for(let i of ['yaw','pitch','tilt','left','right','jaw','form','round'])$(i).value=$(i).defaultValue;controlCheck();Motion.reset()});
+let capture=null,clipUrl='',clipTimer;
+$('record').onclick=()=>{
+ if(capture){if(capture.state=='recording')capture.stop();return}
+ if(!cv.captureStream||!window.MediaRecorder){$('clipstatus').textContent='Recording unavailable in this browser.';return}
+ let chunks=[],stream;
+ try{
+ const type=['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'].find(t=>MediaRecorder.isTypeSupported(t))
+ if(!type)throw Error('WebM unavailable.');
+ stream=cv.captureStream(30);capture=new MediaRecorder(stream,{mimeType:type,videoBitsPerSecond:5500000});
+ capture.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+ capture.onstop=()=>{clearTimeout(clipTimer);stream.getTracks().forEach(t=>t.stop());capture=null;$('record').textContent='Record 12s';
+ if(!chunks.length){$('clipstatus').textContent='No frames captured.';return}
+ if(clipUrl)URL.revokeObjectURL(clipUrl);
+ clipUrl=URL.createObjectURL(new Blob(chunks,{type:'video/webm'}));
+ Object.assign($('download'),{href:clipUrl,download:'Cherry-test.webm',hidden:false});$('clipstatus').textContent='Clip ready. Save before closing.'};
+ capture.start();$('download').hidden=true;$('record').textContent='Stop clip';$('clipstatus').textContent='Recording avatar only, without audio.';clipTimer=setTimeout(()=>{if(capture?.state=='recording')capture.stop()},12000)
+ }catch(e){stream?.getTracks().forEach(t=>t.stop());capture=null;$('clipstatus').textContent=e.message}
+};
+function step(s,target,h,w,d){s.v+=h*(w*w*(target-s.p)-2*w*d*s.v);s.p+=s.v*h}
+function rotate(x,y,a){c.translate(x,y);c.rotate(a);c.translate(-x,-y)}
+let last=0;
+function draw(time){let dt=Math.min(.04,(time-last)/1000);last=time;scene(time);const mood=displayMood,mouth=displayMouth,eye=displayEye;
+let b=+$('b').value/70;for(let i=0;i<5;i++){let h=dt/5;step(head,turnX,h,17,.79);step(nod,turnY,h,18,.8);step(hair,head.p,h,12,.41);step(ear,head.p,h,15,.33);step(glow,y,h,22,.43);step(gx,x,h,25,.85);step(gy,y,h,25,.85);step(star,gx.p,h,16,.52);step(bob,0,h,16,.42);step(fringe,head.p+.14*nod.p,h,13,.76);step(sweep,head.p-.17*nod.p,h,15,.72);
+step(tip,.055*(head.p-fringe.p)+.021*head.p+.001*bob.p,h,14,.68);
+step(blue,.071*(head.p-sweep.p)+.028*head.p+.0014*bob.p,h,16,.63);
+step(cheek,.021*(head.p-fringe.p)+.008*head.p,h,15,.74)}
+let w=Math.round(cv.clientWidth*devicePixelRatio),ht=Math.round(cv.clientHeight*devicePixelRatio);if(w!==cv.width||ht!==cv.height){cv.width=w;cv.height=ht}c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,w,ht);
+let f=Math.min(w/(z?1030:1160),ht/(z?870:1600));c.translate(w/2,ht/2);c.scale(f,f);c.translate(-512,z?-414:-769);
+let pick=$('part').value;
+for(let [id,n,l,t,img] of A){if(pick){if(id==pick){c.save();c.setTransform(1,0,0,1,w/2,ht/2);let s=Math.min(w/img.width,ht/img.height)*.72;c.scale(s,s);c.drawImage(img,-img.width/2,-img.height/2);c.restore()}continue}
+let r=n.endsWith('_R'),side=r?-1:1,look=eye=='Wink'?(r?'Blink':'Open'):eye;
+if(n.startsWith('SadBrow')&&mood!='Sad'||n.startsWith('AngryBrow')&&mood!='Angry'||n.startsWith('Flush')&&mood!='Excited'||n.startsWith('Waterline')&&(mood!='Sad')||n.startsWith('Brow')&&['Angry','Sad'].includes(mood))continue;
+c.save();
+if(id>=20){c.translate(head.p*5,nod.p*5+Math.max(-7,Math.min(7,b*bob.p*.55)));rotate(512,669,head.p*.048+roll);
+if(id>=33&&id<=65||id>=82&&id<=89||id==94){c.translate(512+head.p*6,480+nod.p*5);c.scale(1-.012*head.p**2,1-.012*nod.p**2);c.translate(-512,-480)}
+if(id>=75&&id<=79)c.translate(head.p*1.25,nod.p*1.15);if(id==94){if(mouth!='Smirk'||$('jawControl').checked||articulation.jaw>=.19){c.restore();continue}c.globalAlpha=1-Math.min(1,Math.max(0,(articulation.jaw-.025)/.165))**2*(3-2*Math.min(1,Math.max(0,(articulation.jaw-.025)/.165)))}
+if(n.startsWith('Rest')&&mouth=='Smirk'&&!$('jawControl').checked){c.restore();continue}
+if(!Motion.layer(c,n)){c.restore();continue}
+// One continuous displacement field across the entire lower hair seam.
+if(/^(Nape|Tip|Lock[01]|CollarUnderpaint|Flip|TempleUnderpaint)/.test(n)){
+ const root=.026*Math.tanh(b*cheek.p/.026);
+ const drift=.046*Math.tanh(b*((hair.p-head.p)*.059+side*bob.p*.0008)/.073);
+ c.transform(1,0,root-drift,1,552*drift-443*root,0);
+}
+// Soft spring travel with pinned roots. Retain the original rest coordinates.
+if(id==74||id==73||id==67||id==70){
+ const middle=id==74, stripe=id==73, root=middle?170:stripe?209:443;
+ const limit=middle?.074:stripe?.091:.026;
+ const bend=limit*Math.tanh(b*(middle?tip.p:stripe?blue.p:cheek.p)/limit);
+ c.transform(1,0,bend,1,-root*bend,0);
+ if(!middle&&!stripe){
+   c.save();if(!r){c.translate(1024,0);c.scale(-1,1)}
+   c.beginPath();c.moveTo(100,250);c.lineTo(380,250);c.lineTo(380,456);
+   c.lineTo(282,493);c.bezierCurveTo(281,535,304,578,364,606);
+   c.lineTo(380,640);c.lineTo(100,640);c.closePath();c.clip();
+   if(!r){c.translate(1024,0);c.scale(-1,1)}
+   c.drawImage(img,l,t);c.restore();c.restore();continue
+ }
+}
+if(id==80)rotate(r?244:757,385,.018*Math.tanh(cheek.p*40*b));
+if(id<90&&/^(Ear|Hoop)/.test(n))rotate(r?241:783,529,side*b*((glow.p-nod.p)*.07+bob.p*.0018));
+if(n.startsWith('Hoop'))rotate(r?237:781,558,Math.max(-.42,Math.min(.42,b*(ear.p-head.p)*.34)));
+if(/^(Iris|Pupil|Star|Glint)/.test(n)){
+let center=r?389:635;c.beginPath();c.ellipse(center,497,84,77,0,0,Math.PI*2);c.clip();let pupil=n.startsWith('Pupil'),spark=n.startsWith('Star'),high=n.startsWith('Glint');
+let dx=gx.p*(pupil?23:spark?28:high?8:2),dy=gy.p*(pupil?14:spark?14:high?5:1);
+if(spark){dx+=b*(star.p-gx.p)*5;dy+=b*((glow.p-gy.p)*2+bob.p*.14)}
+if(spark)dx=Math.min(30,Math.max(-30,dx));c.translate(dx,dy);
+let s=1+(pupil||spark?b*Math.max(-.095,Math.min(.095,(glow.p-gy.p)*.095+bob.p*.004)):0);
+if(mood=='Surprised'&&pupil)s*=.79;
+let cx=spark?center+15:center,cy=spark?453:497;
+c.translate(cx,cy);if(spark)c.rotate((star.p-gx.p)*b*.34);c.scale(s,s);c.translate(-cx,-cy);}
+if(n.includes('Brow_ALT')){rotate(r?400:624,346,side*(mood=='Angry'?-.095:.105));c.translate(0,mood=='Sad'?3:6)}
+if(n.startsWith('Brow')){let sad=mood=='Sad',ang=mood=='Angry';c.translate(0,nod.p*3+(look=='Joy'?-6:mood=='Surprised'?-12:ang?15:sad?5:0));rotate(r?400:624,338,side*(ang?-.25:sad?.37:0))}
+
+
+}else if(/^(Sleeve|Cuff|Hand)/.test(n)){rotate(r?402:622,781,-side*(+$('arms').value*.0016+b*bob.p*.0006));if(n.startsWith('Hand'))rotate(r?260:764,1061,-side*b*bob.p*.004)}
+else if(n.startsWith('Ribbon'))rotate(512,778,(hair.p-head.p)*b*.034);
+c.drawImage(img,l,t);c.restore()}
+requestAnimationFrame(draw)}
+Promise.all(A.map(async a=>{let im=new Image;im.src='data:image/png;base64,'+a[4];await im.decode();a[4]=im})).then(()=>{for(let [i,n] of A)$('part').add(new Option(n.replaceAll('_',' '),i));$('note').textContent=A.length+' layers · drag to look around';requestAnimationFrame(draw)}).catch(e=>$('note').textContent=e.message)
+</script>
+
+
+
+
+

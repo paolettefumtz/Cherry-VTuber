@@ -1,0 +1,23 @@
+Bright 78
+Surprised 78
+Excited 66
+Sad 80
+Angry 78
+Calm 60
+Left 78
+Swing 78
+Right 78
+Half 74
+Single 69
+Up 78
+Lid100 78
+Lid90 74
+Lid75 74
+Lid60 74
+Lid50 74
+Lid40 74
+Lid25 74
+Lid10 72
+Lid0 60
+Rehearsal completed, 2001 frames
+PASS 804 aperture samples. Peak control point step 0.7650 px per 0.005 aperture. Closed edges contain four gradient ribbons. Open endpoints reuse raster.
